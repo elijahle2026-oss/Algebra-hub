@@ -226,3 +226,127 @@ footer {
   color: #5eead4;
   transform: translateY(-2px);
 }
+#games-screen {
+  background: radial-gradient(circle at 30% 10%, #0a282c 0%, #041014 60%, #020608 100%);
+  color: #f0fdfa;
+}
+
+.game-topbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.game-search-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(15, 40, 45, 0.8);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.game-search-wrap input {
+  width: 100%;
+  background: none;
+  border: none;
+  outline: none;
+  color: #f0fdfa;
+  font-size: 1rem;
+}
+
+.game-cats {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+}
+
+.cat-pill {
+  white-space: nowrap;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  background: rgba(15, 40, 45, 0.65);
+  color: #cbd5e1;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cat-pill.active {
+  background: rgba(45, 212, 191, 0.25);
+  color: #5eead4;
+  border-color: #2dd4bf;
+}
+
+.game-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2rem;
+  margin: 12px 0;
+  color: #e2e8f0;
+}
+
+#game-count {
+  font-size: 0.85rem;
+  color: #5b8a8f;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.game-card-v2 {
+  position: relative;
+  height: 130px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  cursor: pointer;
+  background: #061a1e;
+}
+
+.game-card-v2 .thumb {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.game-card-v2 .game-title {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 10px 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: linear-gradient(transparent, rgba(2, 6, 8, 0.95));
+}
+
+.badge-top, .badge-pick {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  z-index: 2;
+}
+
+.badge-top {
+  background: #facc15;
+  color: #1e1b00;
+}
+
+.badge-pick {
+  background: #e2e8f0;
+  color: #0f172a;
+}
