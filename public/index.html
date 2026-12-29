@@ -114,7 +114,29 @@
     const frame = document.getElementById("uv-frame");
     if (frame && frame.src) frame.src = frame.src;
     document.getElementById("side-menu").classList.remove("open");
+	  async function playGame(url) {
+  document.getElementById("games-screen").style.display = "none";
+
+  if (typeof registerSW === "function") {
+    await registerSW();
   }
+
+  const connection = new BareMux.BareMuxConnection("/baremux/worker.js");
+  const wispUrl =
+    (location.protocol === "https:" ? "wss://" : "ws://") +
+    location.host +
+    "/wisp/";
+
+  if (!(await connection.getTransport())) {
+    await connection.setTransport("/epoxy/index.mjs", [{ wisp: wispUrl }]);
+  }
+
+  const frame = document.getElementById("uv-frame");
+  frame.style.display = "block";
+  frame.src = __uv$config.prefix + __uv$config.encodeUrl(url);
+  document.getElementById("side-menu").classList.remove("open");
+}
+  
   function showGames() {
   document.getElementById("games-screen").style.display = "block";
   document.querySelector(".logo-wrapper").style.display = "none";
@@ -124,13 +146,7 @@
   document.getElementById("side-menu").classList.remove("open");
 }
 
-function playGame(url) {
-  document.getElementById("games-screen").style.display = "none";
-  const frame = document.getElementById("uv-frame");
-  frame.style.display = "block";
-  frame.src = "/uv/service/" + Ultraviolet.codec.xor.encode(url);
-  document.getElementById("side-menu").classList.remove("open");
-	  }
+
 </script>
 	</body>
 </html>
