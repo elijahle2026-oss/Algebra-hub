@@ -201,3 +201,28 @@ footer {
   background: rgba(45, 212, 191, 0.18);
   color: #5eead4;
 }
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.game-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #e2e8f0;
+  font-weight: 700;
+  background: rgba(15, 40, 45, 0.75);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.game-card:hover {
+  background: rgba(45, 212, 191, 0.18);
+  color: #5eead4;
+  transform: translateY(-2px);
+}
