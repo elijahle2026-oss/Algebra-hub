@@ -90,12 +90,14 @@
     if (document.title !== "Eli hub") document.title = "Eli hub";
   }, 500);
 </script><script>
-  function toggleMenu() {
+	  function toggleMenu() {
     const menu = document.getElementById("side-menu");
     menu.classList.toggle("open");
   }
 
   function goHome() {
+    const games = document.getElementById("games-screen");
+    if (games) games.style.display = "none";
     const frame = document.getElementById("uv-frame");
     if (frame) frame.style.display = "none";
     const form = document.getElementById("uv-form");
@@ -114,39 +116,33 @@
     const frame = document.getElementById("uv-frame");
     if (frame && frame.src) frame.src = frame.src;
     document.getElementById("side-menu").classList.remove("open");
-	  async function playGame(url) {
-  document.getElementById("games-screen").style.display = "none";
-
-  if (typeof registerSW === "function") {
-    await registerSW();
   }
 
-  const connection = new BareMux.BareMuxConnection("/baremux/worker.js");
-  const wispUrl =
-    (location.protocol === "https:" ? "wss://" : "ws://") +
-    location.host +
-    "/wisp/";
-
-  if (!(await connection.getTransport())) {
-    await connection.setTransport("/epoxy/index.mjs", [{ wisp: wispUrl }]);
-  }
-
-  const frame = document.getElementById("uv-frame");
-  frame.style.display = "block";
-  frame.src = __uv$config.prefix + __uv$config.encodeUrl(url);
-  document.getElementById("side-menu").classList.remove("open");
-}
-  
   function showGames() {
-  document.getElementById("games-screen").style.display = "block";
-  document.querySelector(".logo-wrapper").style.display = "none";
-  document.querySelector(".desc").style.display = "none";
-  document.getElementById("uv-form").style.display = "none";
-  document.querySelector("footer").style.display = "none";
-  document.getElementById("side-menu").classList.remove("open");
-}
+    document.getElementById("games-screen").style.display = "block";
+    document.querySelector(".logo-wrapper").style.display = "none";
+    document.querySelector(".desc").style.display = "none";
+    document.getElementById("uv-form").style.display = "none";
+    document.querySelector("footer").style.display = "none";
+    document.getElementById("side-menu").classList.remove("open");
+  }
 
+  async function playGame(url) {
+    document.getElementById("games-screen").style.display = "none";
+    if (typeof registerSW === "function") await registerSW();
 
+    const connection = new BareMux.BareMuxConnection("/baremux/worker.js");
+    const wispUrl = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/wisp/";
+    if (!(await connection.getTransport())) {
+      await connection.setTransport("/epoxy/index.mjs", [{ wisp: wispUrl }]);
+    }
+
+    const frame = document.getElementById("uv-frame");
+    frame.style.display = "block";
+    frame.src = __uv$config.prefix + __uv$config.encodeUrl(url);
+    document.getElementById("side-menu").classList.remove("open");
+  }
 </script>
+
 	</body>
 </html>
