@@ -32,6 +32,7 @@
     <button onclick="toggleMenu()" class="close-btn">✕</button>
   </div>
   <a href="#" onclick="goHome(); return false;">🏠 Home</a>
+	<a href="#" onclick="showGames(); return false;">🎮 Games</a>
   <a href="https://duckduckgo.com" target="_blank">🔍 Search</a>
   <a href="#" onclick="reloadProxy(); return false;">🔄 Reload</a>
 </div>
@@ -65,7 +66,21 @@
     <span>Eli Hub &copy; 2026</span>
   </div>
 </footer>
-		
+<div id="games-screen" style="display:none; width:100%; max-width:700px; margin:0 auto; padding:20px;">
+  <h2 style="margin-bottom:16px; color:#5eead4; text-align:center;">Eli Hub Games</h2>
+  <div class="games-grid">
+    <a class="game-card" href="#" onclick="playGame('https://2048game.com'); return false;">🎲 2048</a>
+    <a class="game-card" href="#" onclick="playGame('https://tetris.com/play-tetris'); return false;">🧱 Tetris</a>
+    <a class="game-card" href="#" onclick="playGame('https://slither.io'); return false;">🐍 Slither.io</a>
+    <a class="game-card" href="#" onclick="playGame('https://agar.io'); return false;">🔵 Agar.io</a>
+    <a class="game-card" href="#" onclick="playGame('https://minesweeper.online'); return false;">💣 Minesweeper</a>
+    <a class="game-card" href="#" onclick="playGame('https://sudoku.com'); return false;">🔢 Sudoku</a>
+    <a class="game-card" href="#" onclick="playGame('https://chess.com/play/online'); return false;">♟️ Chess</a>
+    <a class="game-card" href="#" onclick="playGame('https://krunker.io'); return false;">🔫 Krunker.io</a>
+    <a class="game-card" href="#" onclick="playGame('https://poki.com'); return false;">🕹️ Poki</a>
+    <a class="game-card" href="#" onclick="playGame('https://www.coolmathgames.com'); return false;">🧠 Coolmath</a>
+  </div>
+</div>		
 		<iframe style="display: none" id="uv-frame"></iframe>
 		<script src="register-sw.js"></script>
 		<script src="search.js"></script>
@@ -100,7 +115,22 @@
     if (frame && frame.src) frame.src = frame.src;
     document.getElementById("side-menu").classList.remove("open");
   }
+  function showGames() {
+  document.getElementById("games-screen").style.display = "block";
+  document.querySelector(".logo-wrapper").style.display = "none";
+  document.querySelector(".desc").style.display = "none";
+  document.getElementById("uv-form").style.display = "none";
+  document.querySelector("footer").style.display = "none";
+  document.getElementById("side-menu").classList.remove("open");
+}
+
+function playGame(url) {
+  document.getElementById("games-screen").style.display = "none";
+  const frame = document.getElementById("uv-frame");
+  frame.style.display = "block";
+  frame.src = "/uv/service/" + Ultraviolet.codec.xor.encode(url);
+  document.getElementById("side-menu").classList.remove("open");
+	  }
 </script>
-		
 	</body>
 </html>
