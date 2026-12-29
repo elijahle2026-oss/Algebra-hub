@@ -130,3 +130,74 @@ footer {
   font-size: 0.75rem;
   white-space: pre-wrap;
 }
+/* Floating Menu Button */
+#menu-btn {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 10001;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  background: rgba(6, 26, 30, 0.85);
+  color: #5eead4;
+  font-size: 1.3rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Side Drawer */
+#side-menu {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 240px;
+  height: 100vh;
+  z-index: 10002;
+  background: rgba(4, 18, 22, 0.96);
+  border-right: 1px solid rgba(45, 212, 191, 0.25);
+  backdrop-filter: blur(16px);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: left 0.25s ease;
+}
+
+#side-menu.open {
+  left: 0;
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  color: #5eead4;
+  margin-bottom: 12px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+#side-menu a {
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+#side-menu a:hover {
+  background: rgba(45, 212, 191, 0.18);
+  color: #5eead4;
+}
