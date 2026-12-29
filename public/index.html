@@ -66,21 +66,89 @@
     <span>Eli Hub &copy; 2026</span>
   </div>
 </footer>
-<div id="games-screen" style="display:none; width:100%; max-width:700px; margin:0 auto; padding:20px;">
-  <h2 style="margin-bottom:16px; color:#5eead4; text-align:center;">Eli Hub Games</h2>
-  <div class="games-grid">
-    <a class="game-card" href="#" onclick="playGame('https://2048game.com'); return false;">🎲 2048</a>
-    <a class="game-card" href="#" onclick="playGame('https://tetris.com/play-tetris'); return false;">🧱 Tetris</a>
-    <a class="game-card" href="#" onclick="playGame('https://slither.io'); return false;">🐍 Slither.io</a>
-    <a class="game-card" href="#" onclick="playGame('https://agar.io'); return false;">🔵 Agar.io</a>
-    <a class="game-card" href="#" onclick="playGame('https://minesweeper.online'); return false;">💣 Minesweeper</a>
-    <a class="game-card" href="#" onclick="playGame('https://sudoku.com'); return false;">🔢 Sudoku</a>
-    <a class="game-card" href="#" onclick="playGame('https://chess.com/play/online'); return false;">♟️ Chess</a>
-    <a class="game-card" href="#" onclick="playGame('https://krunker.io'); return false;">🔫 Krunker.io</a>
-    <a class="game-card" href="#" onclick="playGame('https://poki.com'); return false;">🕹️ Poki</a>
-    <a class="game-card" href="#" onclick="playGame('https://www.coolmathgames.com'); return false;">🧠 Coolmath</a>
+<div id="games-screen" style="display:none; width:100%; height:100vh; overflow-y:auto; padding:20px;">
+  <div class="game-topbar">
+    <div class="game-search-wrap">
+      <span>🔍</span>
+      <input id="game-search" type="text" placeholder="Search games..." oninput="filterGames(this.value)" />
+    </div>
   </div>
-</div>		
+
+  <div class="game-cats">
+    <button class="cat-pill" onclick="filterGames('')">All</button>
+    <button class="cat-pill" onclick="filterGames('Racing')">Racing</button>
+    <button class="cat-pill" onclick="filterGames('Strategy')">Strategy</button>
+    <button class="cat-pill" onclick="filterGames('Sports')">Sports</button>
+    <button class="cat-pill" onclick="filterGames('Skill')">Skill</button>
+    <button class="cat-pill" onclick="filterGames('Shooting')">Shooting</button>
+  </div>
+
+  <h2 class="game-section-title">Top Games <span id="game-count">12</span></h2>
+
+  <div class="games-grid" id="games-list">
+    <div class="game-card-v2" data-cat="Strategy" data-name="2048" onclick="playGame('https://2048game.com')">
+      <span class="badge-top">★ Top</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=400&q=80')"></div>
+      <div class="game-title">2048</div>
+    </div>
+    <div class="game-card-v2" data-cat="Strategy" data-name="Minesweeper" onclick="playGame('https://minesweeper.online')">
+      <span class="badge-top">★ Top</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=400&q=80')"></div>
+      <div class="game-title">Minesweeper</div>
+    </div>
+    <div class="game-card-v2" data-cat="Strategy" data-name="Chess" onclick="playGame('https://chess.com/play/online')">
+      <span class="badge-pick">♕ Pick</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1528819622765-d6bcf132f793?w=400&q=80')"></div>
+      <div class="game-title">Chess</div>
+    </div>
+    <div class="game-card-v2" data-cat="Skill" data-name="Tetris" onclick="playGame('https://tetris.com/play-tetris')">
+      <span class="badge-top">★ Top</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=400&q=80')"></div>
+      <div class="game-title">Tetris</div>
+    </div>
+    <div class="game-card-v2" data-cat="Racing" data-name="3D Car Rush" onclick="playGame('https://poki.com')">
+      <span class="badge-top">★ Top</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80')"></div>
+      <div class="game-title">3D Car Rush</div>
+    </div>
+    <div class="game-card-v2" data-cat="Racing" data-name="F1 Racing" onclick="playGame('https://poki.com')">
+      <span class="badge-pick">♕ Pick</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1541447271487-09612b3f49f7?w=400&q=80')"></div>
+      <div class="game-title">F1 Racing</div>
+    </div>
+    <div class="game-card-v2" data-cat="Sports" data-name="Basketball" onclick="playGame('https://www.coolmathgames.com/0-basketball-bros')">
+      <span class="badge-top">★ Top</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80')"></div>
+      <div class="game-title">Basketball Bros</div>
+    </div>
+    <div class="game-card-v2" data-cat="Sports" data-name="Pixel Fighters" onclick="playGame('https://poki.com')">
+      <span class="badge-pick">♕ Pick</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?w=400&q=80')"></div>
+      <div class="game-title">Pixel Fighters</div>
+    </div>
+    <div class="game-card-v2" data-cat="Shooting" data-name="Ragdoll Archers" onclick="playGame('https://www.gameflare.com/online-game/ragdoll-archers/')">
+      <span class="badge-top">★ Top</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&q=80')"></div>
+      <div class="game-title">Ragdoll Archers</div>
+    </div>
+    <div class="game-card-v2" data-cat="Shooting" data-name="Krunker" onclick="playGame('https://krunker.io')">
+      <span class="badge-top">★ Top</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&q=80')"></div>
+      <div class="game-title">Krunker.io</div>
+    </div>
+    <div class="game-card-v2" data-cat="Shooting" data-name="Slither" onclick="playGame('https://slither.io')">
+      <span class="badge-pick">♕ Pick</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400&q=80')"></div>
+      <div class="game-title">Slither.io</div>
+    </div>
+    <div class="game-card-v2" data-cat="Skill" data-name="Agar" onclick="playGame('https://agar.io')">
+      <span class="badge-top">★ Top</span>
+      <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&q=80')"></div>
+      <div class="game-title">Agar.io</div>
+    </div>
+  </div>
+</div>
+	
 		<iframe style="display: none" id="uv-frame"></iframe>
 		<script src="register-sw.js"></script>
 		<script src="search.js"></script>
@@ -141,7 +209,19 @@
     frame.style.display = "block";
     frame.src = __uv$config.prefix + __uv$config.encodeUrl(url);
     document.getElementById("side-menu").classList.remove("open");
-  }
+  }function filterGames(q) {
+  const query = (q || "").toLowerCase();
+  const cards = document.querySelectorAll(".game-card-v2");
+  let visible = 0;
+  cards.forEach(card => {
+    const name = (card.dataset.name || "").toLowerCase();
+    const cat = (card.dataset.cat || "").toLowerCase();
+    const match = !query || name.includes(query) || cat.includes(query);
+    card.style.display = match ? "block" : "none";
+    if (match) visible++;
+  });
+  document.getElementById("game-count").textContent = visible;
+}
 </script>
 
 	</body>
